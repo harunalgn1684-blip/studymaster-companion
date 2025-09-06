@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster Arkadaş</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>StudyMaster Arkadaş</h1>
+            <p>Çalışma verilerinize erişmek için mobil cihazınızı bağlayın</p>
+        </header>
+        
+        <main>
+            <section id="pairing-section" class="section">
+                <h2>Cihaz Eşleştir</h2>
+                <div id="pairing-content">
+                    <button id="generate-code-btn" class="btn primary">Eşleştirme Kodu Oluştur</button>
+                    <div id="code-display" class="code-display hidden">
+                        <p>Eşleştirme kodunuz:</p>
+                        <div id="code-value" class="code-value"></div>
+                        <p class="expires"><span id="countdown">5:00</span> dakika içinde sona erecek</p>
+                        <p>Bu kodu StudyMaster mobil uygulamasına girerek eşleştirme yapın</p>
+                    </div>
+                    <div id="pairing-status" class="status hidden"></div>
+                </div>
+            </section>
+            
+            <section id="dashboard-section" class="section hidden">
+                <h2>Kontrol Paneli</h2>
+                <div id="dashboard-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Bugünkü Görevler</h3>
+                            <p id="today-tasks">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Yaklaşan Tekrarlar</h3>
+                            <p id="upcoming-reviews">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Çalışma Süresi</h3>
+                            <p id="study-time">0s 0d</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Tamamlanan</h3>
+                            <p id="completed-tasks">0%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-section">
+                        <h3>Son Aktiviteler</h3>
+                        <div id="recent-activity" class="activity-list">
+                            <p>Yeni aktivite yok</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 StudyMaster. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

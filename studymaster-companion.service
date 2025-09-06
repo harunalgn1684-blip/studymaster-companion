@@ -1,0 +1,26 @@
+# Systemd service file for StudyMaster Companion Website
+# Save this as /etc/systemd/system/studymaster-companion.service
+# Then enable and start the service:
+# sudo systemctl enable studymaster-companion
+# sudo systemctl start studymaster-companion
+
+[Unit]
+Description=StudyMaster Companion Website
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/path/to/studymaster-companion
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=10
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
